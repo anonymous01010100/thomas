@@ -5,203 +5,227 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Débloquer un PC prêté : mot de passe Windows, clé BitLocker, mot de passe BIOS, appareil géré par une organisation, réinstallation. La méthode qui marche, par type de blocage."
+      content="Débloquer un PC prêté : mot de passe Windows, clé de récupération BitLocker, mot de passe BIOS, appareil géré par une organisation, réinstallation. La méthode propre à chaque écran de blocage, ses limites et le bon interlocuteur."
     />
     <meta name="theme-color" content="#f6f1e6" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <title>Débloquer un PC prêté — la méthode par type de blocage</title>
+    <title>le bon réflexe — débloquer un PC prêté, par type de blocage</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="Le bon réflexe, accueil">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <path d="M5 8.5 16 3l11 5.5v15L16 29 5 23.5v-15Z" />
-            <path d="m11 16 3.2 3.2L21.5 12" />
-          </svg>
-        </span>
-        <span>le bon réflexe<span class="brand-dot">.</span></span>
-      </a>
-      <nav class="header-nav" aria-label="Navigation principale">
-        <a href="#guides">Les blocages</a>
-        <a href="#demarche">Les 4 verrous</a>
-      </nav>
+    <div class="strip">
+      <span>guide indépendant, pas un site officiel</span>
+      <span class="strip-mid">mise à jour · 28.11.2026</span>
+      <span>zéro cookie, zéro tracker</span>
+    </div>
+
+    <header class="masthead">
+      <div class="masthead-copy">
+        <p class="kicker"><span class="kicker-dash" aria-hidden="true"></span>débloquer un ordinateur qu'on vous a prêté</p>
+        <h1>le bon réflexe<span class="dot">.</span></h1>
+        <p class="tagline">un PC prêté n'a pas un mot de passe, il en a parfois quatre.</p>
+        <p class="byline">
+          5 blocages · 4 verrous · aucune donnée envoyée ·
+          <a href="#guides">aller aux méthodes ↓</a>
+        </p>
+      </div>
+      <figure class="polaroid">
+        <div class="polaroid-photo">
+          <div class="laptop">
+            <div class="laptop-screen">
+              <div class="screen-top"><span></span><span></span><span></span></div>
+              <div class="screen-content">
+                <div class="screen-cross">!</div>
+                <div class="screen-line line-wide"></div>
+                <div class="screen-line line-short"></div>
+              </div>
+            </div>
+            <div class="laptop-base"><div class="trackpad"></div></div>
+          </div>
+        </div>
+        <figcaption>même écran bloqué, causes différentes</figcaption>
+      </figure>
+    </header>
+
+    <nav class="blog-nav" aria-label="Navigation principale">
       <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
         <span></span><span></span>
       </button>
-    </header>
+      <div class="nav-links">
+        <a href="#guides">les blocages</a>
+        <span aria-hidden="true">/</span>
+        <a href="#demarche">les 4 verrous</a>
+      </div>
+      <p class="nav-meta">dernière mise à jour : 28.11.2026</p>
+    </nav>
 
-    <main>
-      <section class="hero">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> DÉBLOCAGE DES PC PRÊTÉS</div>
-          <h1>Votre PC est bloqué&nbsp;?<br /><span>Voici comment le débloquer.</span></h1>
-          <p>
-            Choisissez le blocage affiché à l’écran. Chaque verrou a sa propre méthode, ses
-            limites, et le bon interlocuteur quand il n’y a pas d’autre issue.
+    <div class="layout">
+      <main>
+        <article class="entry">
+          <p class="lede">
+            Un ordinateur prêté peut être verrouillé de quatre façons différentes, et ces verrous n'ont rien
+            à voir entre eux&nbsp;: le compte Windows, le chiffrement du disque, le mot de passe du firmware,
+            la gestion à distance. La méthode qui marche pour l'un ne sert à rien pour l'autre. Confondre les
+            deux premiers coûte les fichiers. Repérez l'écran qui vous bloque&nbsp;; la suite est en dessous.
           </p>
-          <a class="text-link" href="#guides">Voir la méthode <span aria-hidden="true">↓</span></a>
-          <div class="hero-note">
-            <span class="note-icon" aria-hidden="true">i</span>
-            <span>Un PC prêté par une région ou un établissement n’a pas un mot de passe : il a jusqu’à quatre verrous indépendants. Savoir lequel bloque évite les manipulations inutiles — et les machines cassées.</span>
-          </div>
-        </div>
-        <div class="hero-art">
-          <div class="art-photo" role="img" aria-label="Illustration d’un ordinateur portable">
-            <div class="art-sun"></div>
-            <div class="art-orbit orbit-one"></div>
-            <div class="art-orbit orbit-two"></div>
-            <div class="art-spark spark-one">✳</div>
-            <div class="art-spark spark-two">✦</div>
-            <div class="laptop">
-              <div class="laptop-screen">
-                <div class="screen-top"><span></span><span></span><span></span></div>
-                <div class="screen-content">
-                  <div class="screen-check"><span>✓</span></div>
-                  <div class="screen-line line-wide"></div>
-                  <div class="screen-line line-short"></div>
-                  <div class="screen-button"></div>
-                </div>
+
+          <section class="finder" id="guides">
+            <div class="finder-head">
+              <h2>Ce qui s'affiche à l'écran</h2>
+              <p class="hand">deux cases suffisent</p>
+            </div>
+
+            <div class="selection-grid">
+              <label class="field" for="topic">
+                <span class="field-label"><span class="field-num">01</span> le blocage <em>obligatoire</em></span>
+                <span class="select-wrap">
+                  <select id="topic" name="topic" required>
+                    <option value="">— choisir un blocage —</option>
+                    <option value="account">Mot de passe Windows oublié</option>
+                    <option value="bitlocker">Il demande une clé de récupération BitLocker</option>
+                    <option value="bios">Mot de passe BIOS / UEFI à l'allumage</option>
+                    <option value="mdm">« Appareil géré par votre organisation »</option>
+                    <option value="reinstall">Windows ne démarre plus / réinstallation</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">⌄</span>
+                </span>
+                <span class="field-hint">recopiez le message tel qu'il apparaît.</span>
+              </label>
+
+              <label class="field" for="model">
+                <span class="field-label"><span class="field-num">02</span> la machine <em>si vous savez</em></span>
+                <span class="select-wrap">
+                  <select id="model" name="model">
+                    <option value="" data-brand="">je ne sais pas / autre modèle</option>
+                    <optgroup label="HP">
+                      <option value="hp-probook" data-brand="hp">HP ProBook</option>
+                      <option value="hp-250" data-brand="hp">HP 250 / 255</option>
+                    </optgroup>
+                    <optgroup label="Lenovo">
+                      <option value="lenovo-thinkpad" data-brand="lenovo">Lenovo ThinkPad</option>
+                      <option value="lenovo-v15" data-brand="lenovo">Lenovo V15</option>
+                    </optgroup>
+                    <optgroup label="Dell">
+                      <option value="dell-latitude" data-brand="dell">Dell Latitude</option>
+                      <option value="dell-vostro" data-brand="dell">Dell Vostro</option>
+                    </optgroup>
+                    <optgroup label="Autres">
+                      <option value="acer-travelmate" data-brand="acer">Acer TravelMate</option>
+                    </optgroup>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">⌄</span>
+                </span>
+                <span class="field-hint">sert juste à trouver le support du constructeur.</span>
+              </label>
+            </div>
+
+            <div class="finder-foot">
+              <button class="find-button" id="find-guides" type="button">voir les méthodes <span aria-hidden="true">↓</span></button>
+              <p>rien n'est envoyé, rien n'est enregistré : la page est statique.</p>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden>Choisissez d'abord le blocage affiché à l'écran.</p>
+          </section>
+
+          <section class="results" id="results" aria-live="polite" hidden>
+            <div class="thread-head">
+              <p class="thread-kicker">détail du blocage · <span id="results-count"></span></p>
+              <h2 id="results-title">Les méthodes</h2>
+              <p id="results-summary"></p>
+              <button class="reset-button" id="edit-selection" type="button">changer de blocage ↺</button>
+            </div>
+
+            <div class="thread" id="guide-grid"></div>
+
+            <div class="official-support" id="official-support" hidden>
+              <div>
+                <h3>support du constructeur</h3>
+                <p>Le mot de passe BIOS se lève chez le constructeur, sur preuve d'achat. Prévoyez quelques jours et la facture au nom du propriétaire.</p>
               </div>
-              <div class="laptop-base"><div class="trackpad"></div></div>
+              <a id="manufacturer-link" href="#" target="_blank" rel="noopener noreferrer">ouvrir le support ↗</a>
             </div>
-            <div class="floating-card">
-              <span class="floating-icon">✓</span>
-              <span><strong>La bonne méthode</strong><small>selon le verrou</small></span>
-            </div>
-          </div>
-          <span class="art-caption">UN VERROU, UNE RÉPONSE</span>
-        </div>
-      </section>
 
-      <section class="finder" id="guides">
-        <div class="section-heading">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span> COMMENÇONS ICI</div>
-            <h2>Quel message vous bloque ?</h2>
-          </div>
-          <p>Le type de blocage suffit.<br class="desktop-break" /> Le modèle ne sert qu’à cibler la démarche du fabricant.</p>
-        </div>
+            <aside class="margin-note">
+              <span class="margin-pin" aria-hidden="true"></span>
+              <p><strong>à retenir</strong> deux verrous ne se forcent pas depuis la machine. La clé BitLocker et l'enrôlement Autopilot sont rangés chez le propriétaire de l'appareil, pas sur le disque. Les deux autres se règlent sans lui.</p>
+            </aside>
+          </section>
 
-        <div class="selection-grid">
-          <label class="select-card" for="topic">
-            <span class="select-top"><span class="step-number">01</span><span class="select-icon" aria-hidden="true">◎</span></span>
-            <span class="select-label">Le blocage</span>
-            <span class="select-hint">Ce que l’écran vous demande, mot pour mot.</span>
-            <span class="select-wrap">
-              <select id="topic" name="topic" required>
-                <option value="">Choisir un blocage</option>
-                <option value="account">Mot de passe Windows oublié</option>
-                <option value="bitlocker">Il demande une clé de récupération BitLocker</option>
-                <option value="bios">Mot de passe BIOS / UEFI à l’allumage</option>
-                <option value="mdm">« Appareil géré par votre organisation »</option>
-                <option value="reinstall">Windows ne démarre plus / je veux réinstaller</option>
-              </select>
-              <span class="select-chevron" aria-hidden="true">⌄</span>
-            </span>
-          </label>
+          <section class="locks-block" id="demarche">
+            <h2>les quatre verrous, en clair</h2>
+            <p class="section-lede">
+              Deux se lèvent depuis la machine. Les deux autres dépendent de la personne qui l'a prêtée, et
+              aucune manipulation locale ne les fera tomber.
+            </p>
+            <ol class="locks">
+              <li>
+                <h3>le compte</h3>
+                <p>Un compte local se réinitialise avec ses questions de sécurité, un compte Microsoft en ligne. Un compte d'organisme, non : il appartient à l'établissement.</p>
+              </li>
+              <li>
+                <h3>le chiffrement</h3>
+                <p>BitLocker garde la clé de 48 chiffres dans un compte. Sans elle, le disque reste fermé et aucun outil ne le déchiffre.</p>
+              </li>
+              <li>
+                <h3>le firmware</h3>
+                <p>Le mot de passe BIOS/UEFI d'un portable professionnel ne part pas en retirant la pile. C'est le constructeur qui le lève, sur facture.</p>
+              </li>
+              <li>
+                <h3>la gestion</h3>
+                <p>Autopilot et Intune gardent l'appareil enregistré côté serveur. Réinstaller Windows ne change rien avant qu'il soit libéré.</p>
+              </li>
+            </ol>
+          </section>
 
-          <label class="select-card" for="model">
-            <span class="select-top"><span class="step-number">02</span><span class="select-icon" aria-hidden="true">▱</span></span>
-            <span class="select-label">La machine <span class="select-optional">facultatif</span></span>
-            <span class="select-hint">Pour les procédures propres à un constructeur.</span>
-            <span class="select-wrap">
-              <select id="model" name="model">
-                <option value="" data-brand="">Je ne sais pas / autre modèle</option>
-                <optgroup label="HP">
-                  <option value="hp-probook" data-brand="hp">HP ProBook</option>
-                  <option value="hp-250" data-brand="hp">HP 250 / 255</option>
-                </optgroup>
-                <optgroup label="Lenovo">
-                  <option value="lenovo-thinkpad" data-brand="lenovo">Lenovo ThinkPad</option>
-                  <option value="lenovo-v15" data-brand="lenovo">Lenovo V15</option>
-                </optgroup>
-                <optgroup label="Dell">
-                  <option value="dell-latitude" data-brand="dell">Dell Latitude</option>
-                  <option value="dell-vostro" data-brand="dell">Dell Vostro</option>
-                </optgroup>
-                <optgroup label="Autres">
-                  <option value="acer-travelmate" data-brand="acer">Acer TravelMate</option>
-                </optgroup>
-              </select>
-              <span class="select-chevron" aria-hidden="true">⌄</span>
-            </span>
-          </label>
+        </article>
+      </main>
+
+      <aside class="sidebar" aria-label="En marge">
+        <div class="about-card">
+          <p class="about-kicker">périmètre du guide</p>
+          <ul class="about-list">
+            <li>5 écrans de blocage</li>
+            <li>une méthode par écran</li>
+            <li>ce qui ne marche pas, et pourquoi</li>
+            <li>ce que seul le propriétaire peut lever</li>
+          </ul>
         </div>
 
-        <div class="finder-footer">
-          <p><span class="required-star">*</span> Seul le type de blocage est obligatoire. Aucune donnée n’est envoyée ni enregistrée.</p>
-          <button class="find-button" id="find-guides" type="button">Voir les méthodes <span aria-hidden="true">→</span></button>
-        </div>
-        <p class="form-error" id="form-error" role="alert" hidden>Choisissez le blocage affiché sur votre écran pour afficher les méthodes.</p>
-      </section>
+        <nav class="toc" aria-label="Sommaire">
+          <p class="toc-title">sommaire</p>
+          <ol>
+            <li><a href="#guides">01 · ce qui s'affiche à l'écran</a></li>
+            <li><a href="#results">02 · les méthodes, une par une</a></li>
+            <li><a href="#demarche">03 · les quatre verrous</a></li>
+          </ol>
+        </nav>
 
-      <section class="results" id="results" aria-live="polite" hidden>
-        <div class="results-heading">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span> VOS MÉTHODES</div>
-            <h2 id="results-title">Les méthodes</h2>
-            <p id="results-summary"></p>
-          </div>
-          <button class="reset-button" id="edit-selection" type="button">Changer de blocage <span aria-hidden="true">↗</span></button>
+        <div class="tags">
+          <p class="toc-title">mots-clés</p>
+          <p class="tag-list">
+            <span>bitlocker</span><span>bios</span><span>autopilot</span><span>intune</span>
+            <span>compte microsoft</span><span>clé usb</span>
+          </p>
         </div>
-        <div class="guide-grid" id="guide-grid"></div>
-        <div class="official-support" id="official-support" hidden>
-          <div class="support-icon" aria-hidden="true">↗</div>
-          <div>
-            <h3>Support fabricant</h3>
-            <p>Le déverrouillage d’un mot de passe BIOS passe par le constructeur, sur preuve d’achat. Il traite aussi les pièces et le matériel.</p>
-          </div>
-          <a id="manufacturer-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir le support <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="region-reminder">
-          <span class="reminder-icon" aria-hidden="true">i</span>
-          <p><strong>À retenir</strong> Deux verrous ne se contournent jamais depuis la machine : la clé BitLocker et l’enrôlement Autopilot vivent chez le propriétaire de l’appareil, pas sur le disque. Tout le reste se règle en autonomie.</p>
-        </div>
-      </section>
 
-      <section class="how-it-works" id="demarche">
-        <div class="how-heading">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> QUATRE VERROUS INDÉPENDANTS</div>
-          <h2>Quatre verrous, quatre réponses.</h2>
-          <p>Un PC prêté empile des protections qui n’ont rien à voir entre elles. Confondre les quatre, c’est ce qui casse les machines et fait perdre des semaines.</p>
+        <div class="sticky-note">
+          <p>si l'écran parle de <strong>BitLocker</strong>, ne formatez pas : le contenu est encore récupérable.</p>
         </div>
-        <div class="how-steps">
-          <article><span class="how-number">01</span><div class="how-icon">⌖</div><h3>Le compte</h3><p>Mot de passe Windows, compte Microsoft ou compte de l’organisme : ce qui se réinitialise seul, et ce qui ne se réinitialise pas.</p></article>
-          <article><span class="how-number">02</span><div class="how-icon">☷</div><h3>Le chiffrement</h3><p>BitLocker : la clé de 48 chiffres est stockée dans un compte. Sans elle, rien ne s’ouvre, et aucun outil ne la retrouve.</p></article>
-          <article><span class="how-number">03</span><div class="how-icon">⌂</div><h3>Le firmware</h3><p>Mot de passe BIOS/UEFI : sur un portable pro, il ne s’efface pas en retirant la pile. Le constructeur le lève sur facture.</p></article>
-          <article><span class="how-number">04</span><div class="how-icon">♡</div><h3>La gestion</h3><p>Autopilot et Intune : l’appareil est enregistré côté serveur. Réinstaller Windows ne change rien tant qu’il n’est pas libéré.</p></article>
-        </div>
-      </section>
 
-      <section class="help-banner" id="aide">
-        <div class="help-decoration" aria-hidden="true">✳</div>
-        <div>
-          <span class="help-kicker">LE VERROU QUI COINCE</span>
-          <h2>Ce que seul le propriétaire peut lever.</h2>
-          <p>Clé BitLocker et hash Autopilot sont dans le tenant du prêteur. Une demande à son informatique, avec le numéro de série et le modèle, règle en une journée ce qu’aucun outil ne fera — et c’est gratuit.</p>
-        </div>
-        <a href="#guides" class="help-button">Voir les méthodes <span aria-hidden="true">↑</span></a>
-      </section>
-    </main>
+        <p class="sidebar-meta">version 4 · 28.11.2026</p>
+      </aside>
+    </div>
 
     <footer class="site-footer">
-      <a class="brand footer-brand" href="#">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none"><path d="M5 8.5 16 3l11 5.5v15L16 29 5 23.5v-15Z" /><path d="m11 16 3.2 3.2L21.5 12" /></svg>
-        </span>
-        <span>le bon réflexe<span class="brand-dot">.</span></span>
-      </a>
-      <p>Guide indépendant. Les méthodes applicables dépendent du propriétaire de l’appareil.</p>
-      <span class="footer-copy">© 2026 · Débloquer, pas casser.</span>
+      <p class="footer-brand">le bon réflexe<span class="dot">.</span></p>
+      <p>Guide indépendant. Ce que vous pouvez faire dépend de la personne qui vous a prêté la machine.</p>
+      <p class="footer-copy">© 2026 · débloquer, pas casser.</p>
     </footer>
   </body>
 </html>

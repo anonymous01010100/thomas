@@ -5,10 +5,11 @@ const formError = document.querySelector("#form-error");
 const results = document.querySelector("#results");
 const resultsTitle = document.querySelector("#results-title");
 const resultsSummary = document.querySelector("#results-summary");
+const resultsCount = document.querySelector("#results-count");
 const guideGrid = document.querySelector("#guide-grid");
 const officialSupport = document.querySelector("#official-support");
 const manufacturerLink = document.querySelector("#manufacturer-link");
-const headerNav = document.querySelector(".header-nav");
+const headerNav = document.querySelector(".nav-links");
 const menuToggle = document.querySelector(".menu-toggle");
 
 const manufacturers = {
@@ -19,21 +20,29 @@ const manufacturers = {
 };
 
 const tagLabels = {
-  self: "En autonomie",
-  org: "Via le propriétaire",
-  maker: "Via le fabricant",
-  limit: "Ce qui ne marche pas",
+  self: "en autonomie",
+  org: "côté propriétaire",
+  maker: "côté fabricant",
+  limit: "ne marche pas",
+};
+
+// Repère visuel du canal d'action de chaque méthode.
+const channelMarks = {
+  self: "✓",
+  org: "↔",
+  maker: "↗",
+  limit: "✕",
 };
 
 const guides = {
   account: {
     title: "Mot de passe Windows oublié",
-    lead: "Trois réinitialisations possibles, une seule conserve vos fichiers.",
+    lead: "Trois façons de réinitialiser un mot de passe Windows. Une seule garde le profil et les fichiers.",
     methods: [
       {
         tag: "self",
         title: "Compte Microsoft : réinitialisation en ligne",
-        text: "La seule voie qui garde le profil et les fichiers en place. Le compte doit avoir un téléphone ou une adresse de secours encore valide.",
+        text: "C'est la seule méthode qui garde le profil et les fichiers en place. Il faut encore avoir accès au téléphone ou à l'adresse de secours du compte.",
         steps: [
           "Depuis un autre appareil, ouvrez account.microsoft.com et cliquez sur « Mot de passe oublié ».",
           "Validez avec le code envoyé au numéro ou à l’adresse de secours du compte.",
@@ -53,7 +62,7 @@ const guides = {
       {
         tag: "self",
         title: "Un autre compte administrateur sur le PC",
-        text: "Valable pour les comptes locaux uniquement, jamais pour un compte Microsoft ni pour un compte d’organisme.",
+        text: "Uniquement sur un compte local. Pas sur un compte Microsoft, pas sur un compte d’organisme.",
         steps: [
           "Connectez-vous avec un autre compte administrateur de la machine.",
           "Paramètres → Comptes → Autres utilisateurs → sélectionnez le compte → « Modifier le mot de passe ».",
@@ -79,7 +88,7 @@ const guides = {
   },
   bitlocker: {
     title: "Clé de récupération BitLocker",
-    lead: "La clé de 48 chiffres est dans un compte, jamais dans un outil miracle.",
+    lead: "La clé de 48 chiffres est rangée dans un compte. Aucun logiciel ne la retrouve à votre place.",
     methods: [
       {
         tag: "self",
@@ -112,7 +121,7 @@ const guides = {
       {
         tag: "limit",
         title: "Sans clé et sans sauvegarde",
-        text: "Le chiffrement AES avec TPM ne se casse pas : sans la clé, le contenu est inaccessible, définitivement, et aucun logiciel ne le déchiffre. La seule sortie est une installation propre qui efface le disque — à ne faire que si l’appareil vous appartient et que rien ne doit être restitué.",
+        text: "Sans la clé, le contenu reste inaccessible. Du BitLocker adossé au TPM ne se déchiffre pas, aucun logiciel ne le fait. Il ne reste qu’une installation propre, qui efface le disque : à ne faire que si la machine est à vous et que rien ne doit être rendu.",
       },
       {
         tag: "self",
@@ -128,7 +137,7 @@ const guides = {
   },
   bios: {
     title: "Mot de passe BIOS / UEFI",
-    lead: "Sur un portable pro, le mot de passe firmware se lève par le constructeur ou par le propriétaire.",
+    lead: "Sur un portable professionnel, le mot de passe du firmware se lève chez le constructeur, ou par le propriétaire.",
     methods: [
       {
         tag: "org",
@@ -181,7 +190,7 @@ const guides = {
   },
   mdm: {
     title: "« Appareil géré par votre organisation »",
-    lead: "L’enrôlement vit chez le prêteur : deux opérations à lui demander, pas une.",
+    lead: "L’enrôlement est enregistré chez le prêteur. Deux opérations à demander, pas une.",
     methods: [
       {
         tag: "org",
@@ -221,13 +230,13 @@ const guides = {
       {
         tag: "limit",
         title: "Les contournements d’Autopilot",
-        text: "Les scripts qui sautent l’écran OOBE ou qui modifient le hash matériel font passer une installation, une fois. Au premier reset, à la première connexion ou à la prochaine remontée de stratégie, le tenant reprend la main. Ils ne donnent accès ni à la clé BitLocker ni au mot de passe BIOS, et ils ne rendent pas l’appareil propriétaire.",
+        text: "Les scripts qui sautent l’écran de première configuration font passer une installation. Une seule fois. Au premier redémarrage, à la première connexion ou à la prochaine remontée de stratégie, l’enrôlement reprend la main. Ils ne donnent ni la clé BitLocker ni le mot de passe BIOS, et ils ne rendent pas la machine propriétaire.",
       },
     ],
   },
   reinstall: {
     title: "Windows ne démarre plus",
-    lead: "Réparer, réinstaller ou restaurer l’image d’usine, selon ce qui a cassé.",
+    lead: "Réparer d’abord, réinstaller ensuite, restaurer l’image d’usine en dernier.",
     methods: [
       {
         tag: "self",
@@ -273,37 +282,51 @@ const guides = {
   },
 };
 
-function createGuideCard(method, index) {
-  const card = document.createElement("article");
-  card.className = "guide-card";
+function createReply(method, index) {
+  const reply = document.createElement("article");
+  reply.className = `reply reply--${method.tag}`;
 
-  const number = document.createElement("span");
-  number.className = "guide-card-number";
-  number.textContent = String(index + 1).padStart(2, "0");
+  const mark = document.createElement("span");
+  mark.className = "reply-mark";
+  mark.setAttribute("aria-hidden", "true");
+  mark.textContent = channelMarks[method.tag] || "✓";
+
+  const body = document.createElement("div");
+  body.className = "reply-body";
+
+  const meta = document.createElement("p");
+  meta.className = "reply-meta";
+  const tag = document.createElement("span");
+  tag.className = `reply-tag reply-tag--${method.tag}`;
+  tag.textContent = tagLabels[method.tag];
+  const metaIndex = document.createElement("span");
+  metaIndex.className = "reply-index";
+  metaIndex.textContent = `méthode ${String(index + 1).padStart(2, "0")}`;
+  meta.append(tag, metaIndex);
 
   const title = document.createElement("h3");
+  title.className = "reply-title";
   title.textContent = method.title;
 
-  const tag = document.createElement("span");
-  tag.className = `guide-tag guide-tag--${method.tag}`;
-  tag.textContent = tagLabels[method.tag];
-
   const text = document.createElement("p");
+  text.className = "reply-text";
   text.textContent = method.text;
 
-  card.append(number, title, tag, text);
+  body.append(meta, title, text);
 
   if (method.steps && method.steps.length) {
-    const list = document.createElement("ul");
+    const list = document.createElement("ol");
+    list.className = "reply-steps";
     method.steps.forEach((step) => {
       const item = document.createElement("li");
       item.textContent = step;
       list.append(item);
     });
-    card.append(list);
+    body.append(list);
   }
 
-  return card;
+  reply.append(mark, body);
+  return reply;
 }
 
 function selectedBrand() {
@@ -323,13 +346,14 @@ function showGuides() {
   formError.hidden = true;
 
   const guide = guides[topic];
-  guideGrid.replaceChildren(...guide.methods.map(createGuideCard));
+  guideGrid.replaceChildren(...guide.methods.map(createReply));
 
   const modelLabel = modelSelect.value
     ? modelSelect.selectedOptions[0].textContent.trim()
     : "";
 
   resultsTitle.textContent = guide.title;
+  resultsCount.textContent = `${guide.methods.length} méthodes`;
   resultsSummary.textContent = modelLabel
     ? `${modelLabel} · ${guide.lead}`
     : guide.lead;
