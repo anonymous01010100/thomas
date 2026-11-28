@@ -10,4 +10,6 @@ Ouvrez `index.html` dans un navigateur ou servez le dossier avec un serveur HTTP
 python3 -m http.server 8000
 ```
 
-Le parcours propose des démarches d’assistance générales et des liens vers les supports officiels des fabricants. Les modalités de prêt et de gestion doivent être confirmées auprès de l’organisme prêteur.
+Le parcours part du blocage affiché à l’écran (compte Windows, BitLocker, mot de passe BIOS, appareil géré par Autopilot, réinstallation) et détaille les méthodes de déverrouillage correspondantes, avec les cas où seule l’organisation propriétaire de l’appareil peut agir.
+
+Le contenu des méthodes se modifie dans `guides`, en haut de `app.js`.
